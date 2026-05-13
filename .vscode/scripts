@@ -1,0 +1,22 @@
+scripts/deploy.ts
+import { ethers } from "hardhat";
+
+async function main() {
+  const ENTRANCE_FEE = ethers.parseEther("0.01");
+  const VRF_COORDINATOR = "0x810311C824e3734d81724464E3033529Ba139316";
+  const GAS_LANE = "0x474e17c76f903143344a964595d64e11445e433a1a3b451a4b7040409a1920de";
+  const SUBSCRIPTION_ID = 0; 
+  const CALLBACK_GAS_LIMIT = 500000;
+
+  console.log("Deploying contract from VS Code Terminal...");
+  const RaffleFactory = await ethers.getContractFactory("Raffle");
+  const raffle = await RaffleFactory.deploy(VRF_COORDINATOR, ENTRANCE_FEE, GAS_LANE, SUBSCRIPTION_ID, CALLBACK_GAS_LIMIT);
+
+  await raffle.waitForDeployment();
+  console.log(`Deployed! Address: ${await raffle.getAddress()}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
